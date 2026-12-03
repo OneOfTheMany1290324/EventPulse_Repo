@@ -27,3 +27,23 @@ For production, set `JWT_SECRET` to a long, random secret and set `DATABASE_URL`
 - `GET /api/organizer/events/:id/registrations`
 
 Authenticated routes use `Authorization: Bearer <token>`. Event creation and management require an organizer account; reservations require an attendee account.
+
+## User Roles & Workflows
+
+### Attendee
+* **Account Creation:** Select the **Attendee** role during sign-up.
+* **Discovery & Booking:** Browse the public event feed, filter by keyword or category, inspect event schedules and remaining spot counts, and reserve a ticket with one click.
+* **Capacity & Uniqueness Enforcement:** The API blocks duplicate bookings by the same user for the same event (`409 Conflict`) and prevents reservations once available spots reach zero (`400 Bad Request`).
+* **Ticket Management:** View confirmed reservations in the **My Bookings** dashboard.
+
+### Organizer
+* **Account Creation:** Select the **Organizer** role during sign-up to unlock the organizer workspace.
+* **Publishing & Editing:** Create events with a title, description, date/time, location, and maximum capacity. Edit event details at any time—capacity cannot be reduced below the current number of confirmed registrations.
+* **Roster Management:** Open any published event in the organizer dashboard to inspect the live guest list and track registration progress.
+* **Cancellation:** Cancel an event listing, removing it from public discovery.
+
+---
+
+## AI Assistance Disclosure
+
+Portions of this codebase, database schema setup, and documentation were drafted and refined with the assistance of AI coding tools. All generated code, authentication logic, SQL queries, and API authorization checks were reviewed, tested, and verified by the project maintainers.
